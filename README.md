@@ -97,3 +97,7 @@ spec:
     - -c
     - while true; do ping localhost; sleep 60; done
 ```
+
+## License
+
+The [MIT License](LICENSE) applies only to this project's original code. Third-party software and assets retain their own licenses.
