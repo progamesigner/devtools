@@ -44,6 +44,7 @@ RUN apk update \
         libc6-compat \
         liboping \
         lsof \
+        lsof-doc \
         ltrace \
         lynx \
         mtr \
@@ -54,6 +55,7 @@ RUN apk update \
         nftables \
         nghttp2 \
         ngrep \
+        ngrep-doc \
         nmap \
         nmap-nping \
         nmap-scripts \
@@ -67,6 +69,7 @@ RUN apk update \
         rsync \
         scapy \
         socat \
+        spdx-licenses-text \
         speedtest-cli \
         strace \
         sysstat \
@@ -76,11 +79,17 @@ RUN apk update \
         tree \
         tshark \
         unzip \
+        unzip-doc \
         util-linux \
         vim \
         websocat \
         wget \
         zsh
+
+COPY LICENSE /licenses/LICENSE
+
+RUN curl -fsSL https://svn.nmap.org/nmap-releases/nmap-7.99/LICENSE -o /usr/share/licenses/nmap-LICENSE
+RUN curl -fsSL https://raw.githubusercontent.com/net-snmp/net-snmp/v5.9.5.2/COPYING -o /usr/share/licenses/net-snmp-COPYING
 
 USER root
 

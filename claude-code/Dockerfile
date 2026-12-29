@@ -54,6 +54,21 @@ COPY --from=downloader /tini /usr/bin/tini
 COPY --from=jq /jq /usr/local/bin/jq
 COPY --from=uv /uv /uvx /usr/local/bin/
 
+ARG BUN_VERSION
+ARG GH_VERSION
+ARG JQ_VERSION
+ARG TINI_VERSION
+ARG UV_VERSION
+
+RUN mkdir -p /licenses/bun /licenses/gh /licenses/jq /licenses/tini /licenses/uv
+
+ADD --chmod=0644 https://raw.githubusercontent.com/oven-sh/bun/bun-v${BUN_VERSION}/LICENSE.md /licenses/bun/LICENSE.md
+ADD --chmod=0644 https://raw.githubusercontent.com/spdx/license-list-data/v3.28.0/text/MIT.txt https://raw.githubusercontent.com/spdx/license-list-data/v3.28.0/text/LGPL-2.0-only.txt https://raw.githubusercontent.com/spdx/license-list-data/v3.28.0/text/LGPL-2.1-only.txt /licenses/bun/
+ADD --chmod=0644 https://raw.githubusercontent.com/cli/cli/v${GH_VERSION}/LICENSE /licenses/gh/LICENSE
+ADD --chmod=0644 https://raw.githubusercontent.com/jqlang/jq/jq-${JQ_VERSION}/COPYING /licenses/jq/COPYING
+ADD --chmod=0644 https://raw.githubusercontent.com/krallin/tini/v${TINI_VERSION}/LICENSE /licenses/tini/LICENSE
+ADD --chmod=0644 https://raw.githubusercontent.com/astral-sh/uv/${UV_VERSION}/LICENSE-MIT https://raw.githubusercontent.com/astral-sh/uv/${UV_VERSION}/LICENSE-APACHE /licenses/uv/
+
 RUN mkdir -p /home/ubuntu/.claude \
  && chown -R ubuntu:ubuntu /home/ubuntu/.claude
 

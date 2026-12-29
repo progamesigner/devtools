@@ -101,3 +101,5 @@ spec:
 ## License
 
 The [MIT License](LICENSE) applies only to this project's original code. Third-party software and assets retain their own licenses.
+
+Network tool license texts are in `/usr/share/spdx/text` and `/usr/share/licenses`. Claude Code and Codex image license texts are in `/licenses`; Ubuntu package copyright files remain in `/usr/share/doc/*/copyright`.
